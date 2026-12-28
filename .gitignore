@@ -1,0 +1,23 @@
+# Python
+.venv/
+env/
+__pycache__/
+
+# Created by the scripts
+dataset/
+preview/
+runs/
+
+# Models (yolo26n-obb.pt is downloaded automatically)
+*.pt
+*.onnx
+
+# Archives
+*.zip
+*.rar
+
+# Pictures: copyrighted or with an unclear license, only the empty folders are part of the project
+sources/cards/*
+sources/backs/*
+sources/backgrounds/*
+!.gitkeep
