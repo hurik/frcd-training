@@ -6,7 +6,6 @@ Usage:     python train_nano.py 1               short test: 1 epoch, shows how l
            python train_nano.py                 full training with up to 50 epochs
            python train_nano.py 30 best.pt      continue with an older model, also if there are new cards
 """
-import json
 import sys
 from pathlib import Path
 
@@ -29,9 +28,7 @@ if __name__ == "__main__":  # needed on Windows, because the images are loaded b
         name=f"cards_n_{epochs}",
     )
 
-    # Export the best model for the app, and the names of the cards in the order of the model
+    # Export the best model for the app, it also contains the ids of the cards
     best = Path(model.trainer.best)
     exported = Path(YOLO(best).export(format="onnx", imgsz=1024, device="cpu"))
-    names = YOLO(best).names
-    best.with_name("cards.json").write_text(json.dumps([names[number] for number in sorted(names)]))
-    print("Files for the app:", exported.replace(best.with_name("cards.onnx")), "and", best.with_name("cards.json"))
+    print("Model for the app:", exported.replace(best.with_name("cards.onnx")))

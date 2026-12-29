@@ -234,18 +234,15 @@ The most important values in the output, 1 would be perfect:
 
 ## 3. Copy the model to the app
 
-`train_nano.py` creates two files in `runs/obb/cards_n_50/weights/`. Copy both to `scan/model/` of the app:
+`train_nano.py` creates the file `cards.onnx` in `runs/obb/cards_n_50/weights/`. Copy it to `scan/model/` of the app. It
+also contains the ids of the cards.
 
-- `cards.onnx`: the model
-- `cards.json`: the ids of the cards in the order of the model, so both files always belong together
-
-Only needed after an interrupted training: export them yourself.
+Only needed after an interrupted training: export it yourself.
 
 ```bash
 cd runs/obb/cards_n_50/weights
 yolo export model=best.pt format=onnx imgsz=1024 device=cpu
 mv best.onnx cards.onnx
-python -c "import json; from ultralytics import YOLO; json.dump(list(YOLO('best.pt').names.values()), open('cards.json', 'w'))"
 ```
 
 ## 4. Test with real photos
@@ -266,8 +263,7 @@ The photos with the found cards are saved in the folder that is printed at the e
 
 1. Add the scan to `sources/cards/`, see [Card scans](#card-scans). The file name is the id of the card in the app.
 2. Create new images and train again. You can continue with your old model, see [Train](#2-train).
-3. Copy the new `cards.onnx` and the new `cards.json` to the app. Never copy only one of them, because the order of the
-   cards changes with every new card.
+3. Copy the new `cards.onnx` to the app.
 
 ## License
 
